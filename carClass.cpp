@@ -9,6 +9,16 @@ engin(){
     cout<<"engin is destroyed "<<endl;
 }
 };
+class ac{
+public:
+ac(){
+    cout<<"we add ac in the car";
+}
+~ac(){
+    cout<<"we remove ac in the car";
+}
+
+};
 class tyre{
 public:
 tyre(){
@@ -21,6 +31,7 @@ tyre(){
 class car{
     engin e;
     tyre t;
+    ac *c;
     bool isStart;
 public:
 car(){
@@ -32,6 +43,7 @@ car(){
 }
 };
 int main(){
-    
-    car c;
+   ac a1;{
+    car c1;
+   } 
 }
