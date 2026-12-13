@@ -1,49 +1,91 @@
 #include<iostream>
 using namespace std;
-class man{
+class CEO{
+    string name;
+    int age;
+    string company;
 public:
-man(){
-    cout<<"man is created "<<endl;
+CEO(){
+    cout<<"CEO constructor called"<<endl;
 }
-~man(){
-    cout<<"man is destroyed "<<endl;
+~CEO(){
+    cout<<"CEO destructor called"<<endl;
 }
+    CEO(string name, int age, string company){
+        this->name = name;
+        this->age = age;
+        this->company = company;
+    }
+    void display(){
+        cout << "Name: " << name << endl;
+        cout << "Age: " << age << endl;
+        cout << "Company: " << company << endl;
+    }
 };
-class employee{
+class worker{
+    string name;
+    int id;
 public:
-employee(){
-    cout<<"employee is created "<<endl;
+worker(){
+    cout<<"Worker constructor called"<<endl;
 }
-~employee(){
-    cout<<"employee is destroyed "<<endl;
+~worker(){
+    cout<<"Worker destructor called"<<endl;
 }
+    worker(string name, int id){
+        this->name = name;
+        this->id = id;
+    }
+    void display(){
+        cout << "Name: " << name << endl;
+        cout << "ID: " << id << endl;
+    }
 };
-class task{
+class product{
+    string name;
+    double price;
 public:
-task(){
-    cout<<"task is  added"<<endl;
+product(){
+    cout<<"Product constructor called"<<endl;
 }
-~task(){
-    cout<<"task is removed "<<endl;
+~product(){
+    cout<<"Product destructor called"<<endl;
 }
+    product(string name, double price){
+        this->name = name;
+        this->price = price;
+    }
+    void display(){
+        cout << "Name: " << name << endl;
+        cout << "Price: " << price << endl;
+    }
 };
 class company{
-    man m;
-    task t;
-    employee *e;
-    bool isStart;
+    CEO ceo;
+    worker * w;
+    product p;
 public:
 company(){
-    isStart=false;
-    cout<<"company is created "<<endl;
+    cout<<"Company constructor called"<<endl;
 }
 ~company(){
-    cout<<"company is destroyed "<<endl;
+    cout<<"Company destructor called"<<endl;
 }
+    company(CEO ceo, worker * w, product p): ceo(ceo), w(w), p(p) {}
+    void display(){
+        cout << "CEO Details: " << endl;
+        ceo.display();
+        cout << "Worker Details: " << endl;
+        w->display();
+        cout << "Product Details: " << endl;
+        p.display();
+    }
 };
 int main(){
-   employee *e1 = new employee();{
-    company c1;
-   } 
-   delete e1;
+    CEO ceo("John Doe", 50, "TechCorp");
+    worker w("Jane Smith", 101);
+    product p("Gadget", 299.99);
+    company comp(ceo, &w, p);
+    comp.display();
+    return 0;
 }
