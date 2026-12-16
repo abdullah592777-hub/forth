@@ -29,6 +29,12 @@ public:
 worker(){
     cout<<"Worker constructor called"<<endl;
 }
+worker operator+(const worker& other) {
+    worker result;
+    result.name = this->name + " & " + other.name;
+    result.id = this->id + other.id; // Example logic for combining IDs
+    return result;
+}
 ~worker(){
     cout<<"Worker destructor called"<<endl;
 }
@@ -87,5 +93,8 @@ int main(){
     product p("Gadget", 299.99);
     company comp(ceo, &w, p);
     comp.display();
+    worker w2("Alice Johnson", 102);
+    worker combinedWorker = w + w2;
+    combinedWorker.display();
     return 0;
 }
