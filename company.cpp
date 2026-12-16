@@ -66,6 +66,31 @@ product(){
         cout << "Price: " << price << endl;
     }
 };
+class sales{
+    int paint ;
+    int shirt;
+public:
+sales(int paint, int shirt){
+        this->paint = paint;
+        this->shirt = shirt;
+    }
+sales(){
+    cout<<"am a sales class constructor"<<endl;
+}
+sales operator+(const sales& other) {
+    sales result;
+    result.paint = this->paint + other.paint;
+    result.shirt = this->shirt + other.shirt; // Example logic for combining sales
+    return result;
+}
+~sales(){
+    cout<<"am a sales class destructor"<<endl;
+}
+void display(){
+        cout << "Paint Sales: " << paint << endl;
+        cout << "Shirt Sales: " << shirt << endl;
+    }
+};
 class company{
     CEO ceo;
     worker * w;
@@ -96,5 +121,9 @@ int main(){
     worker w2("Alice Johnson", 102);
     worker combinedWorker = w + w2;
     combinedWorker.display();
+    sales s1(10, 20);
+    sales s2(15, 25);
+    sales combinedSales = s1 + s2;
+    combinedSales.display();
     return 0;
 }
