@@ -1,24 +1,27 @@
 #include<iostream>
 #include<algorithm>
+#include<map>
+#include<unordered_map>
 #include<vector>
 using namespace std;
 int main(){
-vector<int>a{1,2,4,5,3};
-sort(a.begin(),a.end());
-int st=0;
-int end=a.size()-1;
-int target = 4;
+vector<int>a{1,4,7,6,8,3};
+int t=9;
+unordered_map<int,int>m;
+vector<int>v;
 for(int i=0;i<a.size();i++){
-  if(a[st]+a[end]==target){
-    cout<<a[st]<<" "<<a[end]<<endl;
-     cout<<st<<" "<<end<<endl;
-    break;
-  }
-  else if(a[st]+a[end]<target){
-    st++;
-  }
-  else{
-    end--;
-  }
+    int first=a[i];
+    int second=t-first;
+    if(m.find(second)!=m.end()){
+        // v.push_back(first);
+        // v.push_back(second);
+        v.push_back(second);
+        v.push_back(first);
+        break;
+    }
+    m[first]=i;
+}
+for(int i=0;i<v.size();i++){
+    cout<<v[i]<<" ";
 }
 }
