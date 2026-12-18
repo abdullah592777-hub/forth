@@ -3,13 +3,16 @@
 #include<vector>
 using namespace std;
 int main(){
-vector<int>val={4,5,4,3,4};
-unordered_set<int>mp;
-for(int i=0;i<val.size();i++){
-    if(mp.find(val[i])!=mp.end()){
-        cout<<"The duplicate number is: "<<val[i]<<endl;
-        break;
-    }
-    mp.insert(val[i]);
+vector<int>val={4,5,6,3,4,2,3,7};
+int slow=val[0];
+int fast=val[0];
+do{
+    slow=val[slow];
+    fast=val[val[fast]];
+}while(slow!=fast);
+while(slow!=val[fast]){
+    slow=val[slow];
+    fast=val[fast];
 }
+cout<<"The duplicate number is: "<<slow<<endl;
 }
