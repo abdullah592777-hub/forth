@@ -19,7 +19,7 @@ for(int i=0;i<n;i++){
             a=val[i][j];
             ans.push_back(a);
         }
-        mp.insert({val[i][j], 1});
+        mp.insert({val[i][j],1});
     }
 }
 cout<<"The twice number is: "<<ans[0]<<endl;
