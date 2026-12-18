@@ -14,5 +14,5 @@ while(slow!=val[fast]){
     slow=val[slow];
     fast=val[fast];
 }
-cout<<"The duplicate number is: "<<slow<<endl;
+cout<<"The duplicate number is: "<<fast<<endl;
 }

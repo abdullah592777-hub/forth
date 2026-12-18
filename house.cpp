@@ -1,8 +1,8 @@
 #include<iostream>
 using namespace std;
 class room{
-int quantity;
-public: 
+public:
+int quantity; 
 room(){
     cout<<"Room created "<<endl;
 }
@@ -16,8 +16,7 @@ void display(){
     cout<<"Room quantity: "<<quantity<<endl;
 }
 };
-class kitchen{
-int quantity;
+class kitchen:public room{
 public:
 kitchen(){
     cout<<"Kitchen created "<<endl;
