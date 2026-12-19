@@ -31,6 +31,10 @@ void display(){
     cout<<"Kitchen quantity: "<<quantity<<endl;
 }
 };
+class area:public house{
+public:
+
+};
 class store{
 int length;
 public:
@@ -68,7 +72,7 @@ void display(){
 }
 };
 int main(){
-    house h(100.5, room(5), kitchen(2), store(10));
-    h.display();
-    return 0;
+    // house h(100.5, room(5), kitchen(2), store(10));
+    // h.display();
+    // return 0;
 }
