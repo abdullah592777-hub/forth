@@ -4,27 +4,24 @@
 #include<vector>
 using namespace std;
 int main(){
-    vector<int>val={1,0,-1,2,4,-3};
+    vector<int>val={1,0,1,2,-2,4,2};
     int n=val.size()-1;
     vector<int>ans;
     set<vector<int>>s;
     for(int i=0;i<n;i++){
+       int tar=-val[i];
+       set<int>q;
        for(int j=i+1;j<n;j++){
-            for(int k=j+1;k<n;k++){
-                if(val[i]+val[j]+val[k]==0){
-                    vector<int>trip={val[i],val[j],val[k]};
-                    sort(trip.begin(),trip.end());
-                    if(s.find(trip)==s.end()){
-                        ans.push_back(trip[i]);
-                        ans.push_back(trip[j]);
-                        ans.push_back(trip[k]);
-                        s.insert(trip);
-                    }
-        }
+            int third=tar-val[j];
+            if(q.find(third)!=q.end()){
+                vector<int>trip={val[i],val[j],third};
+                sort(trip.begin(),trip.end());
+                s.insert(trip);
+            }
+            q.insert(val[j]);
+       }
     }
-    } 
-    }
-    for(int a=0;a<ans.size();a++){
-        cout<<ans[a]<<endl;
-    }
+    for (vector<int> trip : s) {
+    cout << trip[0] << " " << trip[1] << " " << trip[2] << endl;
+}
 }
