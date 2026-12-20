@@ -31,9 +31,6 @@ int main(){
                 while (j<k&&val[j]==val[j-1]){
                     j++;
                 }
-                {
-                    /* code */
-                }
                 
             }
         }
